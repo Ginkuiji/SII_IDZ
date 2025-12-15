@@ -1,0 +1,24 @@
+# DOMAIN
+alice, bob, carol, dave, cristine
+
+# FACTS
+HasChild(alice)
+HasChild(bob)
+HasChild(cristine)
+Human(alice)
+Human(bob)
+Human(carol)
+Mortal(alice)
+Mortal(bob)
+Mortal(carol)
+Parent(alice, bob)
+Parent(bob, carol)
+Parent(cristine, dave)
+Young(dave)
+
+# RULES
+Mortal(X) :- Human(X)
+Immortal(X) :- Human(X) & NOT Mortal(X)
+HasChild(X) :- Parent(X, Y)
+GrandParent(X, Z) :- Parent(X, Y) & Parent(Y, Z)
+IsChild(X) :- Young(X) & Parent(Y, X)
